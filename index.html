@@ -1,373 +1,57 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mehmet Gazi Kurtuluş | Haber · Medya · Gündem</title>
-<meta name="description" content="Mehmet Gazi Kurtuluş'un medya, iletişim, kültür-sanat ve gündeme dair kişisel yayın platformu.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-  tailwind.config = {
-    theme: {
-      extend: {
-        colors: {
-          navy: '#172c46',
-          blueMuted: '#55799e',
-          ink: '#1c2938',
-          mutedText: '#667487',
-          line: '#e4eaf0',
-          softBg: '#f4f7fa',
-          gold: '#b69a67'
-        },
-        fontFamily: {
-          sans: ['"DM Sans"', 'sans-serif'],
-          heading: ['Manrope', 'sans-serif']
-        }
-      }
-    }
-  }
-</script>
-<style>
-  html { scroll-behavior: smooth; }
-  body { background-color: #ffffff; color: #1c2938; font-family: 'DM Sans', sans-serif; }
-  .modal-backdrop { background-color: rgba(10, 27, 47, 0.75); backdrop-filter: blur(4px); }
-</style>
+<title>Mehmet Gazi Kurtuluş | Haber, Medya ve Sunuculuk</title>
+<meta name="description" content="Mehmet Gazi Kurtuluş’un habercilik, medya, sinema ve sunuculuk üzerine yazıları, röportajları ve etkinlik fotoğrafları.">
+<meta property="og:image" content="https://mehmetgazikurtulus.vercel.app/images/16.webp">
+<link rel="stylesheet" href="style.css">
+<script defer src="site.js"></script>
 </head>
-<body class="min-h-screen flex flex-col justify-between antialiased">
-
-  <!-- HEADER -->
-  <header className="h-[82px] border-b border-line sticky top-0 bg-white/95 backdrop-blur-md z-40 transition-all">
-    <div class="max-w-[1160px] mx-auto px-4 sm:px-6 h-[82px] flex items-center justify-between gap-6">
-      <a class="flex flex-col text-navy group" href="#">
-        <b class="font-extrabold text-base tracking-tight font-heading group-hover:text-blueMuted transition-colors">MEHMET GAZİ KURTULUŞ</b>
-        <small class="text-[9px] tracking-[2px] text-mutedText font-semibold mt-0.5">HABER · MEDYA · GÜNDEM</small>
-      </a>
-
-      <nav class="hidden md:flex items-center gap-7 text-xs font-semibold text-[#425166]">
-        <a href="#" class="hover:text-blueMuted transition-colors">Ana Sayfa</a>
-        <a href="#yazilar" class="hover:text-blueMuted transition-colors">Yazılar</a>
-        <a href="#hakkimda" class="hover:text-blueMuted transition-colors">Hakkımda</a>
-        <a href="#iletisim" class="hover:text-blueMuted transition-colors">İletişim</a>
-      </nav>
-
-      <a class="border border-line rounded-full px-4 py-2 text-xs font-semibold text-navy hover:bg-softBg transition hidden sm:inline-block" href="#yazilar">
-        Yazıları keşfet ↗
-      </a>
-    </div>
-  </header>
-
-  <main class="flex-grow">
-    
-    <!-- HERO SECTION -->
-    <section class="max-w-[1160px] mx-auto px-4 sm:px-6 py-12 md:py-16 grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-center">
-      <div>
-        <span class="text-[10px] font-extrabold tracking-[2px] text-blueMuted uppercase block mb-2">KİŞİSEL YAYIN PLATFORMU</span>
-        <h1 class="font-heading font-extrabold text-3xl sm:text-5xl lg:text-[58px] text-navy leading-[1.1] tracking-tight mb-5">
-          Gündemi takip et,<br><em class="not-italic text-blueMuted">düşüncelerini</em> keşfet.
-        </h1>
-        <p class="text-sm sm:text-base leading-relaxed text-mutedText max-w-[510px] mb-8">
-          Haber, medya, iletişim, sinema ve toplumsal gelişmelere dair notlar, değerlendirmeler ve yayın çalışmaları.
-        </p>
-        <div class="flex items-center gap-5">
-          <a class="bg-navy text-white px-5 py-3.5 rounded text-xs font-bold hover:bg-[#203a5c] transition-colors shadow-sm" href="#yazilar">
-            Yazıları keşfet ↗
-          </a>
-          <a class="text-xs font-bold text-navy hover:text-blueMuted transition-colors" href="#hakkimda">
-            Hakkımda
-          </a>
-        </div>
-      </div>
-
-      <div class="h-[280px] sm:h-[380px] md:h-[420px] relative rounded-lg overflow-hidden bg-[#dce5ed] shadow-sm">
-        <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1200&q=85" alt="Gazete ve haber yayıncılığı" class="w-full h-full object-cover">
-        <div class="absolute inset-0 bg-gradient-to-t from-[#0a1b2f]/80 via-transparent to-transparent"></div>
-        <span class="absolute bottom-6 left-6 text-white text-[10px] font-extrabold tracking-[2px] z-10 uppercase">
-          HABER · MEDYA · GÜNDEM
-        </span>
-      </div>
-    </section>
-
-    <!-- FEATURED POST -->
-    <section class="max-w-[1160px] mx-auto px-4 sm:px-6 py-10 md:py-14 border-t border-line">
-      <div class="flex items-end justify-between mb-7">
-        <div>
-          <span class="text-[10px] font-extrabold tracking-[2px] text-blueMuted uppercase">EDİTÖRÜN SEÇİMİ</span>
-          <h2 class="font-heading font-bold text-2xl sm:text-3xl text-navy tracking-tight mt-1">Öne çıkan yazı</h2>
-        </div>
-        <a class="text-xs font-bold text-navy hover:text-blueMuted transition-colors" href="#yazilar">Tüm yazılar →</a>
-      </div>
-
-      <div onclick="openArticle('medya-dogru-iletisim')" class="cursor-pointer grid grid-cols-1 md:grid-cols-[1.08fr_1fr] border border-line rounded-lg overflow-hidden bg-white hover:shadow-md transition-shadow">
-        <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1100&q=85" alt="Medya ve iletişim çalışma ortamı" class="w-full h-[240px] md:h-full min-h-[280px] object-cover">
-        <div class="p-6 sm:p-9 flex flex-col justify-between items-start">
-          <div>
-            <span class="text-[10px] font-extrabold tracking-[1.3px] text-blueMuted uppercase">MEDYA & İLETİŞİM</span>
-            <h3 class="font-heading font-bold text-xl sm:text-2xl text-navy leading-snug my-3 hover:text-blueMuted transition-colors">
-              Medya dünyasında doğru iletişimin ve güvenilir haberciliğin önemi
-            </h3>
-            <p class="text-xs sm:text-sm leading-relaxed text-mutedText">
-              Haberin yalnızca bilgi aktarmak değil, aynı zamanda topluma karşı sorumluluk taşımak olduğuna inanıyorum. Bu yazıda medya dilini ve güven unsurunu ele alıyorum.
-            </p>
-          </div>
-          <div class="w-full pt-6 mt-6 border-t border-line/60 flex items-center justify-between">
-            <span class="text-xs font-bold text-navy hover:underline">Yazıyı oku ↗</span>
-            <span class="text-[11px] text-[#8793a1]">30 Ekim 2026 · 4 dk okuma</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ARTICLES GRID ARCHIVE -->
-    <section class="bg-softBg py-12 md:py-16 border-y border-line" id="yazilar">
-      <div class="max-w-[1160px] mx-auto px-4 sm:px-6">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
-          <div>
-            <span class="text-[10px] font-extrabold tracking-[2px] text-blueMuted uppercase">YAYIN ARŞİVİ</span>
-            <h2 class="font-heading font-bold text-2xl sm:text-3xl text-navy tracking-tight mt-1">Son yazılar</h2>
-          </div>
-          
-          <!-- Category Filter Buttons -->
-          <div class="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0 scrollbar-none" id="categoryFilters">
-            <button onclick="filterCategory('Tümü')" class="cat-btn active text-xs font-semibold px-3 py-1.5 rounded-full border border-navy bg-navy text-white transition-all whitespace-nowrap">Tümü</button>
-            <button onclick="filterCategory('MEDYA & İLETİŞİM')" class="cat-btn text-xs font-semibold px-3 py-1.5 rounded-full border border-line bg-white text-mutedText hover:border-navy hover:text-navy transition-all whitespace-nowrap">Medya & İletişim</button>
-            <button onclick="filterCategory('ÜNİVERSİTE')" class="cat-btn text-xs font-semibold px-3 py-1.5 rounded-full border border-line bg-white text-mutedText hover:border-navy hover:text-navy transition-all whitespace-nowrap">Üniversite</button>
-            <button onclick="filterCategory('SUNUCULUK')" class="cat-btn text-xs font-semibold px-3 py-1.5 rounded-full border border-line bg-white text-mutedText hover:border-navy hover:text-navy transition-all whitespace-nowrap">Sunuculuk</button>
-            <button onclick="filterCategory('YENİ MEDYA')" class="cat-btn text-xs font-semibold px-3 py-1.5 rounded-full border border-line bg-white text-mutedText hover:border-navy hover:text-navy transition-all whitespace-nowrap">Yeni Medya</button>
-          </div>
-        </div>
-
-        <!-- Articles Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="articlesGrid">
-          <!-- Dynamically populated via JS -->
-        </div>
-      </div>
-    </section>
-
-    <!-- ABOUT SECTION -->
-    <section class="max-w-[1160px] mx-auto px-4 sm:px-6 py-16 md:py-20 grid grid-cols-1 md:grid-cols-[150px_1fr] gap-8 md:gap-10 items-center" id="hakkimda">
-      <div class="w-24 h-24 sm:w-32 sm:h-32 border border-line rounded-full bg-softBg flex items-center justify-center font-heading font-extrabold text-2xl sm:text-3xl text-navy mx-auto md:mx-0 shadow-inner">
-        MGK
-      </div>
-      <div>
-        <span class="text-[10px] font-extrabold tracking-[2px] text-blueMuted uppercase">KISACA BEN</span>
-        <h2 class="font-heading font-bold text-xl sm:text-2xl md:text-3xl text-navy leading-snug my-3">
-          Merak ettiğim, takip ettiğim ve paylaşmaya değer bulduğum konular.
-        </h2>
-        <p class="text-xs sm:text-sm leading-relaxed text-mutedText max-w-[750px] mb-4">
-          Radyo, televizyon ve sinema alanındaki eğitimim; medya, iletişim ve sunuculuk çalışmalarım doğrultusunda edindiğim deneyimleri bu platformda bir araya getiriyorum. Burada yazılarımı, projelerimi ve toplumsal gelişmelere dair gözlemlerimi paylaşıyorum.
-        </p>
-        <a class="text-xs font-bold text-navy hover:text-blueMuted transition-colors inline-flex items-center gap-1" href="mailto:mehmetgazikurtulus@gmail.com">
-          Benimle iletişime geçin →
-        </a>
-      </div>
-    </section>
-
-    <!-- CONTACT FORM SECTION -->
-    <section class="bg-softBg py-14 border-t border-line" id="iletisim">
-      <div class="max-w-[1160px] mx-auto px-4 sm:px-6">
-        <div class="max-w-2xl mx-auto bg-white p-6 sm:p-10 rounded-lg border border-line shadow-sm">
-          <span class="text-[10px] font-extrabold tracking-[2px] text-blueMuted uppercase block mb-1">İLETİŞİM</span>
-          <h2 class="font-heading font-bold text-2xl text-navy mb-4">Bir mesaj bırakın</h2>
-          <p class="text-xs sm:text-sm text-mutedText mb-6">Görüş, öneri veya iş birliği talepleriniz için formu doldurabilirsiniz.</p>
-
-          <form id="contactForm" onsubmit="handleContactSubmit(event)" class="space-y-4">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label class="block text-xs font-bold text-navy mb-1">Adınız Soyadınız</label>
-                <input type="text" required placeholder="Ahmet Yılmaz" class="w-full px-3.5 py-2.5 rounded border border-line text-xs focus:outline-none focus:border-navy transition-colors">
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-navy mb-1">E-posta Adresiniz</label>
-                <input type="email" required placeholder="ornek@mail.com" class="w-full px-3.5 py-2.5 rounded border border-line text-xs focus:outline-none focus:border-navy transition-colors">
-              </div>
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-navy mb-1">Konu</label>
-              <input type="text" required placeholder="Medya / Yayın Hakkında" class="w-full px-3.5 py-2.5 rounded border border-line text-xs focus:outline-none focus:border-navy transition-colors">
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-navy mb-1">Mesajınız</label>
-              <textarea rows="4" required placeholder="Mesajınızı buraya yazabilirsiniz..." class="w-full px-3.5 py-2.5 rounded border border-line text-xs focus:outline-none focus:border-navy transition-colors"></textarea>
-            </div>
-            <button type="submit" class="w-full bg-navy text-white text-xs font-bold py-3 rounded hover:bg-[#203a5c] transition-colors">
-              Mesajı Gönder ↗
-            </button>
-          </form>
-
-          <div id="contactSuccess" class="hidden text-center py-8 space-y-2">
-            <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-xl font-bold">✓</div>
-            <h3 class="font-heading font-bold text-navy text-lg">Mesajınız Alındı</h3>
-            <p class="text-xs text-mutedText">Geri bildiriminiz için teşekkür ederiz, en kısa sürede dönüş yapacağım.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- FOOTER -->
-  <footer class="bg-navy text-white py-9">
-    <div class="max-w-[1160px] mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
-      <div>
-        <b class="font-heading font-extrabold text-sm tracking-tight">MEHMET GAZİ KURTULUŞ</b>
-        <small class="block text-[#c3cfdb] text-[10px] tracking-wider mt-0.5">HABER · MEDYA · GÜNDEM</small>
-      </div>
-
-      <div class="flex items-center gap-5 text-xs text-[#e1e8ef]">
-        <a href="#hakkimda" class="hover:underline">Hakkımda</a>
-        <a href="mailto:mehmetgazikurtulus@gmail.com" class="hover:underline">E-posta</a>
-        <a href="https://www.instagram.com/mehmetgazikurtulus/" target="_blank" rel="noreferrer" class="hover:underline">Instagram ↗</a>
-      </div>
-    </div>
-  </footer>
-
-  <!-- ARTICLE MODAL READER -->
-  <div id="articleModal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-4">
-    <div class="bg-white rounded-lg max-w-2xl w-full max-h-[88vh] overflow-y-auto p-6 sm:p-8 shadow-2xl relative border border-line">
-      <button onclick="closeModal()" class="absolute top-5 right-5 text-mutedText hover:text-navy text-xl font-bold w-8 h-8 rounded-full bg-softBg flex items-center justify-center">
-        ✕
-      </button>
-
-      <div id="modalBody">
-        <!-- Content inserted dynamically -->
-      </div>
-    </div>
-  </div>
-
-  <!-- JAVASCRIPT DATA & INTERACTION -->
-  <script>
-    const articlesData = [
-      {
-        id: 'medya-dogru-iletisim',
-        category: 'MEDYA & İLETİŞİM',
-        title: 'Medya dünyasında doğru iletişimin ve güvenilir haberciliğin önemi',
-        excerpt: 'Haberin yalnızca bilgi aktarmak değil, aynı zamanda topluma karşı sorumluluk taşımak olduğuna inanıyorum. Bu yazıda medya dilini ve güven unsurunu ele alıyorum.',
-        content: `
-          <p class="text-sm leading-relaxed text-mutedText mb-4">Haber ve medya araçları, toplumsal hafızayı şekillendiren en güçlü mekanizmalardan biridir. Günümüz dijital çağında bilgiye ulaşmak oldukça kolaylaşmış olsa da, doğru ve güvenilir bilgiye ulaşmak bir o kadar zor hale gelmiştir.</p>
-          <h4 class="font-heading font-bold text-navy text-lg mt-6 mb-2">Güven Unsuru ve Etik Habercilik</h4>
-          <p class="text-sm leading-relaxed text-mutedText mb-4">Medya mensuplarının üzerine düşen en temel sorumluluk, tarafsızlık ilkelerine bağlı kalarak olayı tüm şeffaflığıyla aktarmaktır. Hızlı bilgi tüketimi kaygısıyla yapılan teyitsiz paylaşımlar, toplumda bilgi kirliliğine sebep olmaktadır.</p>
-          <p class="text-sm leading-relaxed text-mutedText">Geleceğin medya ortamında ayakta kalacak tek değer, izleyici ile kurulan karşılıklı güven bağı olacaktır.</p>
-        `,
-        image: 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=800&q=85',
-        date: '30 Ekim 2026',
-        readTime: '4 dk okuma'
-      },
-      {
-        id: 'universite-deneyim',
-        category: 'ÜNİVERSİTE',
-        title: 'Üniversite yıllarında deneyim kazanmanın değeri',
-        excerpt: 'Üniversite hayatı, derslerin yanında sahada öğrenmek ve yeni sorumluluklar üstlenmek için de önemli bir fırsat.',
-        content: `
-          <p class="text-sm leading-relaxed text-mutedText mb-4">Akademik eğitim, mesleki teorinin temel taşlarını oluşturur. Ancak sahada kazanılan tecrübeler, kriz yönetimi ve pratik düşünme becerisini geliştiren asıl unsurdur.</p>
-          <p class="text-sm leading-relaxed text-mutedText">Öğrencilik yıllarında yapılan stajlar, katılım sağlanan öğrenci kulüpleri ve üstlenilen organizasyon sorumlulukları, mezuniyet sonrası iş hayatına adapte olmayı oldukça kolaylaştırır.</p>
-        `,
-        image: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=800&q=85',
-        date: '28 Ekim 2026',
-        readTime: '3 dk okuma'
-      },
-      {
-        id: 'sunuculuk-emegi',
-        category: 'SUNUCULUK',
-        title: 'Bir etkinliğin görünmeyen emeği: Sunuculuk',
-        excerpt: 'Bir programın akışını doğru yönetmek, konuşmacılarla izleyici arasında güçlü bir bağ kurmayı gerektirir.',
-        content: `
-          <p class="text-sm leading-relaxed text-mutedText mb-4">Kürsüde veya kamera karşısında sergilenen rahatlık, saatler süren ön hazırlığın ve disiplinli bir çalışmanın sonucudur.</p>
-          <p class="text-sm leading-relaxed text-mutedText">İyi bir sunucu yalnızca metni okuyan kişi değil; sahnedeki enerjiyi, zaman yönetimini ve izleyici ilgisini anlık olarak yönlendirebilen moderatördür.</p>
-        `,
-        image: 'https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=800&q=85',
-        date: '24 Ekim 2026',
-        readTime: '4 dk okuma'
-      },
-      {
-        id: 'yeni-medya-okuryazarligi',
-        category: 'YENİ MEDYA',
-        title: 'Değişen dünyada yeni medya okuryazarlığı',
-        excerpt: 'Dijital içeriklerin hızla yayıldığı bir çağda bilgiyi sorgulamak ve kaynakları değerlendirmek her zamankinden önemli.',
-        content: `
-          <p class="text-sm leading-relaxed text-mutedText mb-4">Sosyal medya algoritmalarının şekillendirdiği yeni medya düzeninde, bireylerin pasif birer alıcı olmaktan çıkıp eleştirel bir medya okuryazarı olmaları gerekmektedir.</p>
-          <p class="text-sm leading-relaxed text-mutedText">Yanıltıcı başlıklar (clickbait) ve dezenformasyon çağında kaynak doğrulaması yapmak temel bir dijital okuryazarlık becerisi haline gelmiştir.</p>
-        `,
-        image: 'https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=800&q=85',
-        date: '18 Ekim 2026',
-        readTime: '5 dk okuma'
-      }
-    ];
-
-    function renderArticles(filter = 'Tümü') {
-      const grid = document.getElementById('articlesGrid');
-      grid.innerHTML = '';
-
-      const filtered = filter === 'Tümü' 
-        ? articlesData 
-        : articlesData.filter(a => a.category === filter);
-
-      filtered.forEach(article => {
-        const card = document.createElement('article');
-        card.className = "bg-white border border-line rounded-lg overflow-hidden flex flex-col justify-between hover:shadow-md transition-shadow cursor-pointer";
-        card.onclick = () => openArticle(article.id);
-        card.innerHTML = `
-          <div>
-            <img src="${article.image}" alt="${article.title}" class="w-full h-[205px] object-cover">
-            <div class="p-5">
-              <span class="text-[10px] font-extrabold tracking-[1.3px] text-blueMuted uppercase">${article.category}</span>
-              <h3 class="font-heading font-bold text-lg text-navy leading-snug my-2.5 hover:text-blueMuted transition-colors">${article.title}</h3>
-              <p class="text-xs text-mutedText leading-relaxed mb-4">${article.excerpt}</p>
-            </div>
-          </div>
-          <div class="px-5 pb-5 pt-0 text-[11px] text-[#8793a1]">
-            ${article.date} · ${article.readTime}
-          </div>
-        `;
-        grid.appendChild(card);
-      });
-    }
-
-    function filterCategory(cat) {
-      document.querySelectorAll('.cat-btn').forEach(btn => {
-        if (btn.innerText.toUpperCase() === cat.toUpperCase() || (cat === 'Tümü' && btn.innerText === 'Tümü')) {
-          btn.className = "cat-btn text-xs font-semibold px-3 py-1.5 rounded-full border border-navy bg-navy text-white transition-all whitespace-nowrap";
-        } else {
-          btn.className = "cat-btn text-xs font-semibold px-3 py-1.5 rounded-full border border-line bg-white text-mutedText hover:border-navy hover:text-navy transition-all whitespace-nowrap";
-        }
-      });
-      renderArticles(cat);
-    }
-
-    function openArticle(id) {
-      const article = articlesData.find(a => a.id === id);
-      if (!article) return;
-
-      const modalBody = document.getElementById('modalBody');
-      modalBody.innerHTML = `
-        <span class="text-[10px] font-extrabold tracking-[1.3px] text-blueMuted uppercase block mb-1">${article.category}</span>
-        <h2 class="font-heading font-bold text-2xl text-navy leading-snug mb-3">${article.title}</h2>
-        <div class="text-xs text-[#8793a1] mb-5 border-b border-line pb-3">
-          ${article.date} · ${article.readTime}
-        </div>
-        <img src="${article.image}" alt="${article.title}" class="w-full h-56 object-cover rounded mb-5">
-        <div>${article.content}</div>
-      `;
-
-      document.getElementById('articleModal').classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeModal() {
-      document.getElementById('articleModal').classList.add('hidden');
-      document.body.style.overflow = 'auto';
-    }
-
-    function handleContactSubmit(e) {
-      e.preventDefault();
-      document.getElementById('contactForm').classList.add('hidden');
-      document.getElementById('contactSuccess').classList.remove('hidden');
-    }
-
-    // Initialize Page
-    renderArticles();
-  </script>
-</body>
-</html>
+<body id="top">
+<header><div class="wrap row">
+<a class="logo" href="#top">Mehmet Gazi Kurtuluş<span>.</span></a>
+<button id="menu" aria-controls="links" aria-expanded="false">Menü ☰</button>
+<nav id="links"><a href="#top">Ana sayfa</a><a href="#galeri">Galeri</a><a href="#yazilar">Yazılar</a><a href="#hakkimda">Hakkımda</a><a href="#iletisim">İletişim ↗</a></nav>
+</div></header>
+<main>
+<section class="hero"><div class="wrap intro">
+<div class="copy"><div class="label">Haber · Medya · Gündem</div>
+<h1>Mehmet Gazi<br>Kurtuluş<span>.</span></h1>
+<p>Habercilik, sinema ve iletişim üzerine yazılarım, röportajlarımdan ve sunduğum etkinliklerden kareler.</p>
+<a class="action" href="#yazilar">Yazıları keşfet &nbsp; ↓</a>
+<a class="more" href="#hakkimda">Hakkımda ↗</a></div>
+<div class="cover">
+<img id="mainPhoto" src="images/16.webp" alt="CNN Türk logosu önünde Mehmet Gazi Kurtuluş" fetchpriority="high">
+<div class="bar row"><strong id="caption" aria-live="polite">CNN Türk</strong>
+<div><button id="prev" aria-label="Önceki kapak">←</button> <button id="next" aria-label="Sonraki kapak">→</button></div></div>
+</div></div></section>
+<section class="wrap block" id="galeri">
+<div class="row"><h2>Fotoğraf günlüğü</h2><button id="expand" aria-expanded="false" aria-controls="photos">Tümünü gör (20) ↓</button></div>
+<div id="photos"></div></section>
+<section id="yazilar"><div class="wrap block">
+<h2>Yazılar</h2><div id="filters"></div><div id="posts"></div></div></section>
+<section class="wrap block about" id="hakkimda" style="align-items:start">
+<img loading="lazy" src="images/12.webp" alt="Etkinlik öncesi sunum dosyamla">
+<div><div class="label">Hakkımda</div><h2>Mehmet Gazi Kurtuluş</h2>
+<p style="color:var(--ink);font-weight:700">Gazeteci Adayı • Muhabir • Editör • Sunucu</p>
+<p>2004 yılında Malatya’da dünyaya gelen, aslen Adıyamanlı olan Mehmet Gazi Kurtuluş, İstanbul’da yaşamını sürdürmektedir. İstanbul Gelişim Üniversitesi Radyo, Televizyon ve Sinema Bölümü’nde eğitimine devam eden Kurtuluş, medya ve iletişim alanındaki çalışmalarını gazetecilik, televizyon haberciliği, içerik üretimi ve sunuculuk ekseninde sürdürmektedir.</p>
+<p>Küçük yaşlardan itibaren hitabet, sahne sanatları ve iletişime ilgi duyan Kurtuluş, tiyatro çalışmaları, sunuculuk deneyimleri ve çeşitli organizasyonlarda üstlendiği görevlerle medya alanındaki kariyerinin temellerini oluşturmuştur.</p>
+<p>Mesleki gelişimi kapsamında CNN Türk bünyesinde gerçekleştirdiği staj sürecinde haber merkezi, kurgu ve saha haberciliği alanlarında deneyim kazanmış; muhabirlerle birlikte saha çalışmalarına katılarak haberin hazırlanma, görüntülenme ve izleyiciye ulaştırılma süreçlerini yakından gözlemlemiştir. Bu deneyimler, televizyon haberciliğine yönelik mesleki bakış açısının gelişmesine katkı sağlamıştır.</p>
+<p>Üniversite bünyesindeki kültür, sanat ve medya organizasyonlarında aktif görev alan Kurtuluş, İstanbul Gelişim Üniversitesi SATMER çatısı altında sunuculuk yapmış; Future Scope Uluslararası Kısa Film Festivali gibi organizasyonlarda sunucu olarak yer almıştır. Ayrıca farklı kurum ve kuruluşların etkinliklerinde protokol sunuculuğu ve sahne moderatörlüğü görevlerini üstlenmiştir.</p>
+<p>Sivil toplum çalışmalarında da aktif rol üstlenen Kurtuluş, ADİFED Tanıtım ve Medya Başkanı olarak tanıtım, iletişim ve medya faaliyetlerine katkı sunmaktadır.</p>
+<p>Mesleki hedefi, doğru ve güvenilir habercilik ilkelerini benimseyerek televizyon haberciliğinde, saha muhabirliğinde ve ekran sunuculuğunda kalıcı bir kariyer inşa etmektir.</p>
+<p>İletişimi yalnızca bir meslek değil, insanlara ulaşmanın ve hikâyeleri doğru aktarmanın bir yolu olarak gören Mehmet Gazi Kurtuluş, medya dünyasında üretmeye, öğrenmeye ve kendini geliştirmeye devam etmektedir.</p>
+<a href="#iletisim">Benimle iletişime geçin ↓</a></div></section>
+</main>
+<footer id="iletisim"><div class="wrap block"><h2>İletişim</h2>
+<div class="row"><a href="mailto:mehmetgazikurtulus@gmail.com">mehmetgazikurtulus@gmail.com ↗</a>
+<a href="https://www.instagram.com/mehmetgazikurtulus/">Instagram ↗</a>
+<a href="#top">Başa dön ↑</a></div></div></footer>
+<dialog id="viewer" aria-label="Fotoğraf galerisi">
+<button class="close" aria-label="Kapat">×</button>
+<img id="large" alt=""><div class="row"><button aria-label="Önceki fotoğraf" id="back">←</button>
+<span id="counter" aria-live="polite"></span><button aria-label="Sonraki fotoğraf" id="forward">→</button></div></dialog>
+<dialog id="reader" aria-labelledby="headline"><button class="close" aria-label="Kapat">×</button><article></article></dialog>
+</body></html>

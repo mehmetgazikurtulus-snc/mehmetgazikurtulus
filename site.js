@@ -1,0 +1,148 @@
+const posts = [
+      {
+        id: 'medya-dogru-iletisim',
+        category: 'MEDYA & İLETİŞİM',
+        title: 'Medya dünyasında doğru iletişimin ve güvenilir haberciliğin önemi',
+        excerpt: 'Haberin yalnızca bilgi aktarmak değil, aynı zamanda topluma karşı sorumluluk taşımak olduğuna inanıyorum. Bu yazıda medya dilini ve güven unsurunu ele alıyorum.',
+        content: `
+          <p>Haber ve medya araçları, toplumsal hafızayı şekillendiren en güçlü mekanizmalardan biridir. Günümüz dijital çağında bilgiye ulaşmak oldukça kolaylaşmış olsa da, doğru ve güvenilir bilgiye ulaşmak bir o kadar zor hale gelmiştir.</p>
+          <h4>Güven Unsuru ve Etik Habercilik</h4>
+          <p>Medya mensuplarının üzerine düşen en temel sorumluluk, tarafsızlık ilkelerine bağlı kalarak olayı tüm şeffaflığıyla aktarmaktır. Hızlı bilgi tüketimi kaygısıyla yapılan teyitsiz paylaşımlar, toplumda bilgi kirliliğine sebep olmaktadır.</p>
+          <p>Geleceğin medya ortamında ayakta kalacak tek değer, izleyici ile kurulan karşılıklı güven bağı olacaktır.</p>
+        `,
+        image: 13,
+        date: '30 Ekim 2026'
+      },
+      {
+        id: 'universite-deneyim',
+        category: 'ÜNİVERSİTE',
+        title: 'Üniversite yıllarında deneyim kazanmanın değeri',
+        excerpt: 'Üniversite hayatı, derslerin yanında sahada öğrenmek ve yeni sorumluluklar üstlenmek için de önemli bir fırsat.',
+        content: `
+          <p>Akademik eğitim, mesleki teorinin temel taşlarını oluşturur. Ancak sahada kazanılan tecrübeler, kriz yönetimi ve pratik düşünme becerisini geliştiren asıl unsurdur.</p>
+          <p>Öğrencilik yıllarında yapılan stajlar, katılım sağlanan öğrenci kulüpleri ve üstlenilen organizasyon sorumlulukları, mezuniyet sonrası iş hayatına adapte olmayı oldukça kolaylaştırır.</p>
+        `,
+        image: 7,
+        date: '28 Ekim 2026'
+      },
+      {
+        id: 'sunuculuk-emegi',
+        category: 'SUNUCULUK',
+        title: 'Bir etkinliğin görünmeyen emeği: Sunuculuk',
+        excerpt: 'Bir programın akışını doğru yönetmek, konuşmacılarla izleyici arasında güçlü bir bağ kurmayı gerektirir.',
+        content: `
+          <p>Kürsüde veya kamera karşısında sergilenen rahatlık, saatler süren ön hazırlığın ve disiplinli bir çalışmanın sonucudur.</p>
+          <p>İyi bir sunucu yalnızca metni okuyan kişi değil; sahnedeki enerjiyi, zaman yönetimini ve izleyici ilgisini anlık olarak yönlendirebilen moderatördür.</p>
+        `,
+        image: 17,
+        date: '24 Ekim 2026'
+      },
+      {
+        id: 'yeni-medya-okuryazarligi',
+        category: 'YENİ MEDYA',
+        title: 'Değişen dünyada yeni medya okuryazarlığı',
+        excerpt: 'Dijital içeriklerin hızla yayıldığı bir çağda bilgiyi sorgulamak ve kaynakları değerlendirmek her zamankinden önemli.',
+        content: `
+          <p>Sosyal medya algoritmalarının şekillendirdiği yeni medya düzeninde, bireylerin pasif birer alıcı olmaktan çıkıp eleştirel bir medya okuryazarı olmaları gerekmektedir.</p>
+          <p>Yanıltıcı başlıklar (clickbait) ve dezenformasyon çağında kaynak doğrulaması yapmak temel bir dijital okuryazarlık becerisi haline gelmiştir.</p>
+        `,
+        image: 18,
+        date: '18 Ekim 2026'
+      }
+    ];
+const byId = id => document.getElementById(id);
+const file = number => 'images/' + String(number).padStart(2, '0') + '.webp';
+const captions = [
+  '', 'Kitaplık önünde röportaj kareleri', 'Kamera karşısında röportaj',
+  'Televizyon stüdyosunda', 'Etkinlikten bir hatıra', 'Kürsüde konuşma',
+  'Sahne öncesi', 'Üniversitede konferans', 'Program öncesi hazırlık',
+  'Toplantı salonunda sunum', 'Kürsüde sunum', 'İstanbul Gelişim Üniversitesi’nde sunum',
+  'Etkinlik afişi önünde', 'Mikrofon başında', 'Etkinlik salonunda',
+  'Sunum dosyasıyla sahne öncesi', 'CNN Türk', 'Konferans kürsüsünde',
+  'Etkinlik sunumu', 'Adıyaman Tanıtım Günleri', 'İstanbul Gelişim Üniversitesi'
+];
+const order = [11,6,18,17,16,13,7,9,5,10,14,20,1,2,3,4,8,12,15,19];
+const covers = [16,11,18,6];
+let cover = 0;
+function slide(step) {
+  cover = (cover + step + covers.length) % covers.length;
+  const number = covers[cover];
+  byId('mainPhoto').src = file(number);
+  byId('mainPhoto').alt = captions[number];
+  byId('caption').textContent = captions[number];
+}
+byId('prev').onclick = () => slide(-1);
+byId('next').onclick = () => slide(1);
+
+const viewer = byId('viewer');
+let selected = 0;
+function showPhoto(index) {
+  selected = (index + order.length) % order.length;
+  const number = order[selected];
+  byId('large').src = file(number);
+  byId('large').alt = captions[number];
+  byId('counter').textContent = (selected + 1) + ' / ' + order.length;
+  if (!viewer.open) viewer.showModal();
+}
+byId('back').onclick = () => showPhoto(selected - 1);
+byId('forward').onclick = () => showPhoto(selected + 1);
+viewer.onkeydown = event => {
+  if (event.key === 'ArrowLeft') showPhoto(selected - 1);
+  if (event.key === 'ArrowRight') showPhoto(selected + 1);
+};
+order.forEach((number,index) => {
+  const button = document.createElement('button');
+  button.hidden = index >= 4;
+  button.innerHTML = `<img loading="lazy" src="${file(number)}" alt="${captions[number]}">`;
+  button.onclick = () => showPhoto(index);
+  byId('photos').append(button);
+});
+byId('expand').onclick = event => {
+  const button = event.currentTarget;
+  const expanded = button.getAttribute('aria-expanded') === 'true';
+  button.setAttribute('aria-expanded', String(!expanded));
+  button.textContent = expanded ? 'Tümünü gör (20) ↓' : 'Daha az göster ↑';
+  [...byId('photos').children].slice(4).forEach(item => item.hidden = expanded);
+};
+
+const reader = byId('reader');
+function render(category) {
+  byId('posts').replaceChildren();
+  for (const post of posts) {
+    if (category && category !== post.category) continue;
+    const button = document.createElement('button');
+    const picture = `<img src="${file(post.image)}" alt="${captions[post.image]}" loading="lazy">`;
+    const info = `<small>${post.category} · ${post.date}</small>`;
+    button.innerHTML = picture + info + `<h3>${post.title}</h3><p>${post.excerpt}</p>Yazıyı oku ↗`;
+    button.onclick = () => {
+      reader.querySelector('article').innerHTML = info + `<h2 id="headline">${post.title}</h2>` + picture + post.content;
+      reader.showModal();
+      reader.scrollTop = 0;
+    };
+    byId('posts').append(button);
+  }
+}
+['Tümü','Medya & İletişim','Üniversite','Sunuculuk','Yeni Medya'].forEach((name,index) => {
+  const button = document.createElement('button');
+  button.textContent = name;
+  button.setAttribute('aria-pressed', String(index === 0));
+  button.onclick = () => {
+    byId('filters').querySelector('[aria-pressed=true]').setAttribute('aria-pressed','false');
+    button.setAttribute('aria-pressed','true');
+    render(index ? name.toLocaleUpperCase('tr') : '');
+  };
+  byId('filters').append(button);
+});
+render();
+document.querySelectorAll('dialog').forEach(dialog => {
+  dialog.querySelector('.close').onclick = () => dialog.close();
+  dialog.onclick = event => {
+    if (event.target === dialog) dialog.close();
+  };
+});
+function toggleMenu(open) {
+  byId('links').classList.toggle('open',open);
+  byId('menu').setAttribute('aria-expanded',String(open));
+}
+byId('menu').onclick = () => toggleMenu(!byId('links').classList.contains('open'));
+byId('links').onclick = () => toggleMenu(false);
