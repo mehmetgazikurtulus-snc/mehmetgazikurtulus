@@ -114,6 +114,10 @@ function workPhoto(work) {
 
 function openWork(work) {
   const date = work.article ? 'Yayın tarihi · ' + work.date : work.date;
+  const eventDate = work.eventDate ? 'Sergi açılışı · ' + work.eventDate + ' / ' : '';
+  const photos = (work.photos || []).map(photo =>
+    `<img class="meeting" loading="lazy" src="${photo.image}" alt="${photo.alt}">`
+  ).join('');
   const photo = work.article
     ? `<img class="meeting" src="${work.image}" alt="${work.alt}">`
     : workPhoto(work);
@@ -121,9 +125,9 @@ function openWork(work) {
   const role = work.role ? `<p><b>Görevim</b> · ${work.role}</p>` : '';
   const link = work.link ? `<a href="${work.link}" target="_blank" rel="noopener">Bağlantıyı aç ↗</a>` : '';
   reader.querySelector('article').innerHTML = `
-    <small>${work.organization} · ${date}</small>
+    <small>${work.organization} · ${eventDate}${date}</small>
     <h2 id="headline">${work.title}</h2>
-    ${photo}${role}${body}${link}`;
+    ${photo}${role}${body}${photos}${link}`;
   reader.showModal();
   reader.scrollTop = 0;
 }
@@ -178,10 +182,11 @@ for (const work of calismalar.filter(work => work.article).reverse()) {
 function render(category) {
   byId('posts').replaceChildren();
   for (const post of posts) {
-    if (category && category !== post.category) continue;
+    const categories = post.categories?.map(name => name.toLocaleUpperCase('tr')) || [post.category];
+    if (category && !categories.includes(category)) continue;
     const button = document.createElement('button');
     const picture = post.article
-      ? `<img class="meeting" loading="lazy" src="${post.image}" alt="${post.alt}">`
+      ? `<img class="meeting" style="object-position:${post.position || 'center 14%'}" loading="lazy" src="${post.image}" alt="${post.alt}">`
       : `<img src="${file(post.image)}" alt="${captions[post.image]}" loading="lazy">`;
     const info = `<small>${post.category} · ${post.date}</small>`;
     button.innerHTML = picture + info + `<h3>${post.title}</h3><p>${post.excerpt}</p>Yazıyı oku ↗`;
@@ -194,7 +199,7 @@ function render(category) {
     byId('posts').append(button);
   }
 }
-['Tümü','Buluşma','Medya & İletişim','Üniversite','Sunuculuk','Yeni Medya'].forEach((name,index) => {
+['Tümü','Buluşma','Kültür ve Sanat','Medya & İletişim','Üniversite','Sunuculuk','Yeni Medya'].forEach((name,index) => {
   const button = document.createElement('button');
   button.textContent = name;
   button.setAttribute('aria-pressed', String(index === 0));

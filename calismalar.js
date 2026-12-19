@@ -2,6 +2,27 @@
 // Varsa harici haber ya da video adresini link alanına ekleyebilirsiniz.
 const calismalar = [
   {
+    title: 'Aslı Topalan’ın “Susmak Kimin Tarafı?” Sergisinde Sunuculuk Yaptım',
+    date: '20 Aralık 2026',
+    eventDate: '17 Aralık 2026',
+    organization: 'İGÜ SATMER',
+    categories: ['Kültür ve Sanat', 'Sunuculuk'],
+    image: 'images/asli-topalan-sunum.webp',
+    alt: 'Mehmet Gazi Kurtuluş, Aslı Topalan’ın sergisinin açılışında konuşurken',
+    position: '50% 35%',
+    article: true,
+    excerpt: 'İstanbul Gelişim Üniversitesi’nde Aslı Topalan’ın “Susmak Kimin Tarafı?” sergisinin açılışını sundum.',
+    paragraphs: [
+      'İstanbul Gelişim Üniversitesi SATMER Kültür ve Sanat Etkinlikleri kapsamında düzenlenen Aslı Topalan’ın “Susmak Kimin Tarafı?” adlı sergisinde sunucu olarak görev almaktan mutluluk duydum.',
+      'Eserlerinde Filistin’e yönelik duyarlılığı, insanî değerleri ve maneviyatı ön plana çıkaran değerli sanatçımıza farkındalık oluşturduğu için teşekkür ediyorum.',
+      'Bu anlamlı sergiye katılımlarıyla değer katan İstanbul Gelişim Üniversitesi Rektörü Sayın Prof. Dr. Fevzi Rıfat Ortaç’a, İİSBF Dekanı Sayın Prof. Dr. Kenan Aydın’a, dekan yardımcılarımıza, TVNET Ana Haber Sunucusu Sayın Cüneyt Özdemir’e, TVNET Bülten Şefi Erkan Kaymaz’a ve siyaset bilimci Hüsamettin Aslan’a teşekkürlerimi sunuyorum.'
+    ],
+    photos: [
+      {image: 'images/asli-topalan-acilis.webp', alt: 'Sergi açılışına katılan konuklarla toplu fotoğraf'},
+      {image: 'images/asli-topalan-grup.webp', alt: 'Sergi salonunda Aslı Topalan’ın eserleri önünde grup fotoğrafı'}
+    ]
+  },
+  {
     title: 'İbrahim Halil Yaşar’a Ziyaret',
     date: '19 Aralık 2026',
     organization: 'İstanbul Gelişim Üniversitesi',
@@ -33,17 +54,6 @@ const calismalar = [
       'Memleketimiz Adıyaman\'ın ortak değerleri etrafında bir araya gelmenin ve hemşehrilik bağlarını güçlendirmenin önemini bir kez daha hissettiğimiz bu buluşma dolayısıyla Sayın Ahmet Aydın\'a nazik sohbetleri için teşekkür ediyorum.',
       'Hemşehrimiz Sayın Ahmet Aydın\'a çalışmalarında başarılar diliyorum.'
     ]
-  },
-  {
-    title: 'Aslı Topalan Karma Teknik Sergisi',
-    date: '17 Aralık 2026',
-    organization: 'İGÜ SATMER',
-    categories: ['Sunuculuk', 'Kültür ve Sanat'],
-    image: 'images/15.webp',
-    archive: true,
-    alt: 'Sergi afişi önünde Mehmet Gazi Kurtuluş',
-    excerpt: 'Aslı Topalan’ın karma teknik sergisinin açılışını sundum.',
-    role: 'Sergi açılışı sunucusu'
   },
   {
     title: 'Future Scope Uluslararası Kısa Film Festivali',
