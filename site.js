@@ -106,15 +106,87 @@ byId('expand').onclick = event => {
 };
 
 const reader = byId('reader');
+function workPhoto(work) {
+  const credit = work.archive ? '<span>Arşiv</span>' : '';
+  const position = work.position ? 'style="object-position:' + work.position + '"' : '';
+  return `<span class="work-photo"><img src="${work.image}" alt="${work.alt}" ${position}>${credit}</span>`;
+}
+
+function openWork(work) {
+  const date = work.article ? 'Yayın tarihi · ' + work.date : work.date;
+  const photo = work.article
+    ? `<img class="meeting" src="${work.image}" alt="${work.alt}">`
+    : workPhoto(work);
+  const body = (work.paragraphs || [work.excerpt]).map(text => `<p>${text}</p>`).join('');
+  const role = work.role ? `<p><b>Görevim</b> · ${work.role}</p>` : '';
+  const link = work.link ? `<a href="${work.link}" target="_blank" rel="noopener">Bağlantıyı aç ↗</a>` : '';
+  reader.querySelector('article').innerHTML = `
+    <small>${work.organization} · ${date}</small>
+    <h2 id="headline">${work.title}</h2>
+    ${photo}${role}${body}${link}`;
+  reader.showModal();
+  reader.scrollTop = 0;
+}
+
+const workFilters = byId('work-filters');
+const showWorks = byId('show-works');
+let workCategory = 'Tümü';
+let expandedWorks = false;
+
+function renderWorks() {
+  const matches = calismalar.filter(work => workCategory === 'Tümü' || work.categories.includes(workCategory));
+  const list = byId('works');
+  list.replaceChildren();
+  for (const work of expandedWorks ? matches : matches.slice(0, 3)) {
+    const card = document.createElement('button');
+    card.setAttribute('aria-haspopup', 'dialog');
+    card.innerHTML = `${workPhoto(work)}
+      <small>${work.date} · ${work.organization}</small>
+      <strong>${work.title}</strong>
+      <span class="work-description">${work.excerpt}</span>
+      <span class="work-link">${work.article ? 'Yazıyı oku' : 'Detayları gör'} ↗</span>`;
+    card.onclick = () => openWork(work);
+    list.append(card);
+  }
+  showWorks.hidden = matches.length <= 3;
+  showWorks.setAttribute('aria-expanded', String(expandedWorks));
+  showWorks.textContent = expandedWorks ? 'Daha az göster ↑' : 'Tüm çalışmaları gör ↓';
+}
+for (const category of new Set(['Tümü', ...calismalar.flatMap(work => work.categories)])) {
+  const button = document.createElement('button');
+  button.textContent = category;
+  button.setAttribute('aria-pressed', String(category === workCategory));
+  button.onclick = () => {
+    workCategory = category;
+    expandedWorks = false;
+    for (const option of workFilters.children) option.setAttribute('aria-pressed', String(option === button));
+    renderWorks();
+  };
+  workFilters.append(button);
+}
+showWorks.onclick = () => {
+  expandedWorks = !expandedWorks;
+  renderWorks();
+  if (!expandedWorks) byId('calismalar').scrollIntoView();
+};
+renderWorks();
+
+for (const work of calismalar.filter(work => work.article).reverse()) {
+  posts.unshift({...work, category: work.categories[0].toLocaleUpperCase('tr')});
+}
+
 function render(category) {
   byId('posts').replaceChildren();
   for (const post of posts) {
     if (category && category !== post.category) continue;
     const button = document.createElement('button');
-    const picture = `<img src="${file(post.image)}" alt="${captions[post.image]}" loading="lazy">`;
+    const picture = post.article
+      ? `<img class="meeting" loading="lazy" src="${post.image}" alt="${post.alt}">`
+      : `<img src="${file(post.image)}" alt="${captions[post.image]}" loading="lazy">`;
     const info = `<small>${post.category} · ${post.date}</small>`;
     button.innerHTML = picture + info + `<h3>${post.title}</h3><p>${post.excerpt}</p>Yazıyı oku ↗`;
     button.onclick = () => {
+      if (post.article) return openWork(post);
       reader.querySelector('article').innerHTML = info + `<h2 id="headline">${post.title}</h2>` + picture + post.content;
       reader.showModal();
       reader.scrollTop = 0;
@@ -122,7 +194,7 @@ function render(category) {
     byId('posts').append(button);
   }
 }
-['Tümü','Medya & İletişim','Üniversite','Sunuculuk','Yeni Medya'].forEach((name,index) => {
+['Tümü','Buluşma','Medya & İletişim','Üniversite','Sunuculuk','Yeni Medya'].forEach((name,index) => {
   const button = document.createElement('button');
   button.textContent = name;
   button.setAttribute('aria-pressed', String(index === 0));

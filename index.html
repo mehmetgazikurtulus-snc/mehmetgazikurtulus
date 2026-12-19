@@ -7,7 +7,8 @@
 <meta name="description" content="Mehmet Gazi Kurtuluş’un habercilik, medya, sinema ve sunuculuk üzerine yazıları, röportajları ve etkinlik fotoğrafları.">
 <meta property="og:image" content="https://mehmetgazikurtulus.vercel.app/images/16.webp">
 <link rel="stylesheet" href="style.css">
-<script defer src="site.js"></script>
+<script defer src="calismalar.js"></script>
+<script defer src="site.js?v=20261219"></script>
 <style>
 @media(min-width:851px) and (max-width:1060px){#links{gap:13px;font-size:13px}}
 #deneyimler{border-top:1px solid #d5dce5}
@@ -35,13 +36,38 @@
  #deneyimler details li{padding:16px 10px}
 }
 @media print{#deneyimler details:not([open])::details-content{content-visibility:visible} #deneyimler li{break-inside:avoid}}
+@media(min-width:851px) and (max-width:1160px){
+ #links{gap:1.35vw;font-size:clamp(12px,1.32vw,14px)}
+ header .logo{font-size:clamp(17px,1.9vw,22px)}
+ #links a:last-child{padding:6px 9px}
+}
+#calismalar{border-bottom:1px solid #d5dce5}
+#work-filters{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+#work-filters button{border:1px solid #bbc5d2;border-radius:24px;font-size:13px;padding:6px 14px}
+#work-filters [aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+#works{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 22px}
+#works button{display:flex;flex-direction:column;text-align:left}
+.work-photo{display:block;position:relative;width:100%}
+.work-photo img{aspect-ratio:1.52;border-radius:8px;object-position:center 32%}
+.work-photo span{position:absolute;bottom:10px;left:10px;background:#101e31de;color:white;border-radius:4px;padding:3px 9px;font-size:12px}
+#works small{font-weight:500;margin:15px 0 6px}
+#works strong{font-size:22px;line-height:1.2;letter-spacing:-.025em}
+.work-description{color:var(--muted);font-weight:400;font-size:15px;margin:10px 0 15px}
+.work-link{margin-top:auto;color:#ad1c29;font-size:14px}
+#show-works{margin-top:24px;border-bottom:1px solid;font-size:14px}
+#posts img.meeting{object-position:center 14%}
+#reader .work-photo{margin:18px 0}
+#reader .work-photo img{margin:0;aspect-ratio:auto}
+#reader img.meeting{max-height:62dvh;object-fit:contain;background:#f2f4f7}
+@media(max-width:900px){#works{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:630px){#works{grid-template-columns:1fr}}
 </style>
 </head>
 <body id="top">
 <header><div class="wrap row">
 <a class="logo" href="#top">Mehmet Gazi Kurtuluş<span>.</span></a>
 <button id="menu" aria-controls="links" aria-expanded="false">Menü ☰</button>
-<nav id="links"><a href="#top">Ana sayfa</a><a href="#galeri">Galeri</a><a href="#yazilar">Yazılar</a><a href="#deneyimler">Etkinlikler</a><a href="#hakkimda">Hakkımda</a><a href="#iletisim">İletişim ↗</a></nav>
+<nav id="links"><a href="#top">Ana sayfa</a><a href="#calismalar">Son Çalışmalarım</a><a href="#galeri">Galeri</a><a href="#yazilar">Yazılar</a><a href="#deneyimler">Etkinlikler</a><a href="#hakkimda">Hakkımda</a><a href="#iletisim">İletişim ↗</a></nav>
 </div></header>
 <main>
 <section class="hero"><div class="wrap intro">
@@ -55,6 +81,12 @@
 <div class="bar row"><strong id="caption" aria-live="polite">CNN Türk</strong>
 <div><button id="prev" aria-label="Önceki kapak">←</button> <button id="next" aria-label="Sonraki kapak">→</button></div></div>
 </div></div></section>
+<section class="wrap block" id="calismalar" aria-labelledby="work-title">
+<h2 id="work-title">Son Çalışmalarım</h2>
+<div id="work-filters" role="group" aria-label="Çalışma kategorileri"></div>
+<div id="works" aria-live="polite"></div>
+<button id="show-works" aria-expanded="false" aria-controls="works" hidden>Tüm çalışmaları gör ↓</button>
+</section>
 <section class="wrap block" id="galeri">
 <div class="row"><h2>Fotoğraf günlüğü</h2><button id="expand" aria-expanded="false" aria-controls="photos">Tümünü gör (20) ↓</button></div>
 <div id="photos"></div></section>
@@ -90,7 +122,7 @@
 <li><span>12 Kasım 2025</span><div><strong>Prof. Dr. Erol Kılıç Resim Sergisi</strong><div>İGÜ SATMER</div></div><em>Sergi açılışı sunucusu</em></li>
 <li><span>18 Aralık 2025</span><div><strong>Bilgin Çelik Resim Sergisi</strong><div>İGÜ SATMER</div></div><em>Sergi açılışı sunucusu</em></li>
 </ul></details>
-<details><summary>2026<span>22 etkinlik</span></summary>
+<details><summary>2026<span>23 etkinlik</span></summary>
 <ul>
 <li><span>18 Ocak 2026</span><div><strong>Gönül Birliği Kooperatifi Kahvaltı Programı</strong><div>Sincik Gönüllüleri Derneği</div></div><em>Sunucu</em></li>
 <li><span>12 Şubat 2026</span><div><strong>Animasyon Sergisi</strong><div>İGÜ SATMER, Dr. Öğr. Üyesi Volkan Davut Mengi</div></div><em>Sergi açılışı sunucusu</em></li>
@@ -114,12 +146,9 @@
 <li><span>2 Aralık 2026</span><div><strong>Prof. Dr. Ahmet Özol Resim Sergisi</strong><div>İGÜ SATMER</div></div><em>Sergi açılışı sunucusu</em></li>
 <li><span>7 Aralık 2026</span><div><strong>Köklerden Göklere: Hayallerimin Hür Kanatları</strong><div>İstanbul Atlas Üniversitesi, Pilot Murat Özpala</div></div><em>Etkinlik sunucusu</em></li>
 <li><span>10–11 Aralık 2026</span><div><strong>Future Scope Uluslararası Kısa Film Festivali</strong><div>İstanbul Gelişim Üniversitesi</div></div><em>Festival sunucusu</em></li>
-</ul></details>
-<h3>Planlanan Etkinlikler</h3>
-<details><summary>2026–2027<span>1 etkinlik</span></summary>
-<ul>
 <li><span>17 Aralık 2026</span><div><strong>Aslı Topalan Karma Teknik Sergisi</strong><div>İGÜ SATMER</div></div><em>Sergi açılışı sunucusu</em></li>
 </ul></details>
+<h3>Planlanan Etkinlikler</h3>
 <details><summary>2027<span>6 etkinlik</span></summary>
 <ul>
 <li><span>19 Ocak 2027</span><div><strong>Mahyar Zarei Resim Sergisi</strong><div>İGÜ SATMER</div></div><em>Sergi açılışı sunucusu</em></li>

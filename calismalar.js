@@ -1,0 +1,70 @@
+// Yeni çalışmaları listenin başına ekleyin. Tarih, yazının yayın veya etkinliğin gerçekleşme tarihidir.
+// Varsa harici haber ya da video adresini link alanına ekleyebilirsiniz.
+const calismalar = [
+  {
+    title: 'İbrahim Halil Yaşar’a Ziyaret',
+    date: '19 Aralık 2026',
+    organization: 'İstanbul Gelişim Üniversitesi',
+    categories: ['Buluşma'],
+    image: 'images/ibrahim-halil-yasar.webp',
+    alt: 'Mehmet Gazi Kurtuluş ve Dr. Öğr. Üyesi İbrahim Halil Yaşar, İstanbul Gelişim Üniversitesi’nde',
+    position: '50% 50%',
+    article: true,
+    excerpt: 'İstanbul Gelişim Üniversitesi Genel Sekreteri Dr. Öğr. Üyesi İbrahim Halil Yaşar’ı makamında ziyaret ettim.',
+    paragraphs: [
+      'İstanbul Gelişim Üniversitesi Genel Sekreteri Dr. Öğr. Üyesi İbrahim Halil Yaşar’ı makamında ziyaret ettim.',
+      'İstanbul Gelişim Üniversitesi’nde gerçekleşen ziyarette, İbrahim Halil Yaşar ile bir araya geldik.',
+      'Nazik kabulleri dolayısıyla Dr. Öğr. Üyesi İbrahim Halil Yaşar’a teşekkür ederim.'
+    ]
+  },
+  {
+    title: 'Adıyamanlılar Vakfı’nda Bakan Yardımcısı Ahmet Aydın ile Bir Araya Geldik',
+    date: '19 Aralık 2026',
+    organization: 'Adıyamanlılar Vakfı',
+    categories: ['Buluşma'],
+    image: 'images/ahmet-aydin.webp',
+    alt: 'Adıyamanlılar Vakfı’nda Ahmet Aydın ve Mehmet Gazi Kurtuluş',
+    position: '50% 14%',
+    article: true,
+    excerpt: 'Adıyamanlılar Vakfı’nda Sayın Ahmet Aydın ile sohbet etme fırsatı bulduk.',
+    paragraphs: [
+      'T.C. Çalışma ve Sosyal Güvenlik Bakan Yardımcısı, Adıyamanlı hemşehrimiz Sayın Ahmet Aydın ile Adıyamanlılar Vakfı’nda bir araya gelerek sohbet etme fırsatı bulduk.',
+      'Adıyamanlılar Vakfı’nda gerçekleşen buluşmada, hemşehrimiz Ahmet Aydın ile bir araya gelmekten memnuniyet duydum. Samimi bir ortamda gerçekleşen görüşmede kendisiyle sohbet ederek çeşitli konularda fikir alışverişinde bulunduk.',
+      'Memleketimiz Adıyaman\'ın ortak değerleri etrafında bir araya gelmenin ve hemşehrilik bağlarını güçlendirmenin önemini bir kez daha hissettiğimiz bu buluşma dolayısıyla Sayın Ahmet Aydın\'a nazik sohbetleri için teşekkür ediyorum.',
+      'Hemşehrimiz Sayın Ahmet Aydın\'a çalışmalarında başarılar diliyorum.'
+    ]
+  },
+  {
+    title: 'Aslı Topalan Karma Teknik Sergisi',
+    date: '17 Aralık 2026',
+    organization: 'İGÜ SATMER',
+    categories: ['Sunuculuk', 'Kültür ve Sanat'],
+    image: 'images/15.webp',
+    archive: true,
+    alt: 'Sergi afişi önünde Mehmet Gazi Kurtuluş',
+    excerpt: 'Aslı Topalan’ın karma teknik sergisinin açılışını sundum.',
+    role: 'Sergi açılışı sunucusu'
+  },
+  {
+    title: 'Future Scope Uluslararası Kısa Film Festivali',
+    date: '10–11 Aralık 2026',
+    organization: 'İstanbul Gelişim Üniversitesi',
+    categories: ['Kültür ve Sanat', 'Sunuculuk', 'Medya'],
+    image: 'images/11.webp',
+    archive: true,
+    alt: 'İstanbul Gelişim Üniversitesi’nde kürsüden sunum',
+    excerpt: 'İstanbul Gelişim Üniversitesi’nde iki gün süren kısa film festivalinin sunuculuğunu üstlendim.',
+    role: 'Festival sunucusu'
+  },
+  {
+    title: 'Köklerden Göklere: Hayallerimin Hür Kanatları',
+    date: '7 Aralık 2026',
+    organization: 'İstanbul Atlas Üniversitesi',
+    categories: ['Sunuculuk'],
+    image: 'images/17.webp',
+    archive: true,
+    alt: 'Konferans kürsüsünde sunum',
+    excerpt: 'İstanbul Atlas Üniversitesi’nde Pilot Murat Özpala’nın katıldığı etkinliği sundum.',
+    role: 'Etkinlik sunucusu'
+  }
+];
