@@ -2,6 +2,22 @@
 // Varsa harici haber ya da video adresini link alanına ekleyebilirsiniz.
 const calismalar = [
   {
+    title: 'Siyer-i Nebi Bilgi Yarışması 2026 Ödül Töreni',
+    date: 'Aralık 2026',
+    organization: 'Sincik Gönüllüleri Derneği Gençlik Kolları',
+    categories: ['Sunuculuk'],
+    image: 'images/21.webp',
+    alt: 'Mehmet Gazi Kurtuluş, Siyer-i Nebi Bilgi Yarışması 2026 Ödül Töreni’nde kürsüde sunum yaparken',
+    position: '50% 42%',
+    role: 'Sunucu',
+    excerpt: 'Sincik Gönüllüleri Derneği Gençlik Kolları tarafından düzenlenen Siyer-i Nebi Bilgi Yarışması 2026 Ödül Töreni’nin sunuculuğunu üstlendim.',
+    photos: [
+      {image: 'images/22.webp', alt: 'Siyer-i Nebi Bilgi Yarışması 2026 Ödül Töreni’nde kürsüden sunum'},
+      {image: 'images/23.webp', alt: 'Siyer-i Nebi Bilgi Yarışması 2026 Ödül Töreni salon görünümü'},
+      {image: 'images/24.webp', alt: 'Siyer-i Nebi Bilgi Yarışması 2026 Ödül Töreni sonrası sahnede toplu fotoğraf'}
+    ]
+  },
+  {
     title: 'Aslı Topalan’ın “Susmak Kimin Tarafı?” Sergisinde Sunuculuk Yaptım',
     date: '20 Aralık 2026',
     eventDate: '17 Aralık 2026',

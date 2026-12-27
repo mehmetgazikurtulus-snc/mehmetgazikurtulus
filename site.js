@@ -59,9 +59,13 @@ const captions = [
   'Toplantı salonunda sunum', 'Kürsüde sunum', 'İstanbul Gelişim Üniversitesi’nde sunum',
   'Etkinlik afişi önünde', 'Mikrofon başında', 'Etkinlik salonunda',
   'Sunum dosyasıyla sahne öncesi', 'CNN Türk', 'Konferans kürsüsünde',
-  'Etkinlik sunumu', 'Adıyaman Tanıtım Günleri', 'İstanbul Gelişim Üniversitesi'
+  'Etkinlik sunumu', 'Adıyaman Tanıtım Günleri', 'İstanbul Gelişim Üniversitesi',
+  'Siyer-i Nebi Bilgi Yarışması 2026 Ödül Töreni’nde sunum',
+  'Siyer-i Nebi Bilgi Yarışması 2026 Ödül Töreni kürsüde',
+  'Siyer-i Nebi Bilgi Yarışması 2026 Ödül Töreni salon görünümü',
+  'Siyer-i Nebi Bilgi Yarışması 2026 Ödül Töreni sahne hatırası'
 ];
-const order = [11,6,18,17,16,13,7,9,5,10,14,20,1,2,3,4,8,12,15,19];
+const order = [21,24,11,6,22,23,18,17,16,13,7,9,5,10,14,20,1,2,3,4,8,12,15,19];
 const covers = [16,11,18,6];
 let cover = 0;
 function slide(step) {
@@ -101,7 +105,7 @@ byId('expand').onclick = event => {
   const button = event.currentTarget;
   const expanded = button.getAttribute('aria-expanded') === 'true';
   button.setAttribute('aria-expanded', String(!expanded));
-  button.textContent = expanded ? 'Tümünü gör (20) ↓' : 'Daha az göster ↑';
+  button.textContent = expanded ? 'Tümünü gör (24) ↓' : 'Daha az göster ↑';
   [...byId('photos').children].slice(4).forEach(item => item.hidden = expanded);
 };
 
