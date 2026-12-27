@@ -2,15 +2,24 @@
 // Varsa harici haber ya da video adresini link alanına ekleyebilirsiniz.
 const calismalar = [
   {
-    title: 'Siyer-i Nebi Bilgi Yarışması 2026 Ödül Töreni',
-    date: 'Aralık 2026',
+    title: 'Siyer-i Nebi Bilgi Yarışması Ödül Töreni Gerçekleştirildi',
+    date: '27 Aralık 2026',
     organization: 'Sincik Gönüllüleri Derneği Gençlik Kolları',
     categories: ['Sunuculuk'],
     image: 'images/21.webp',
     alt: 'Mehmet Gazi Kurtuluş, Siyer-i Nebi Bilgi Yarışması 2026 Ödül Töreni’nde kürsüde sunum yaparken',
     position: '50% 42%',
-    role: 'Sunucu',
-    excerpt: 'Sincik Gönüllüleri Derneği Gençlik Kolları tarafından düzenlenen Siyer-i Nebi Bilgi Yarışması 2026 Ödül Töreni’nin sunuculuğunu üstlendim.',
+    article: true,
+    excerpt: 'Sincik Gönüllüleri Derneği Gençlik Kolları tarafından düzenlenen Siyer-i Nebi Bilgi Yarışması Ödül Töreni gerçekleştirildi.',
+    paragraphs: [
+      'Sincik Gönüllüleri Derneği Gençlik Kolları tarafından düzenlenen Siyer-i Nebi Bilgi Yarışması Ödül Töreni gerçekleştirildi.',
+      'Gençlerin Peygamber Efendimiz Hz. Muhammed’in (s.a.v.) hayatını daha yakından tanımalarını, onun örnek ahlakını öğrenmelerini ve bu değerleri hayatlarına taşımalarını amaçlayan yarışmanın ardından dereceye giren katılımcılara ödülleri takdim edildi.',
+      'Programa; İstanbul Büyükşehir Belediyesi Meclis Üyesi ve Sultangazi Belediye Meclis Başkan Vekili Sayın Cemil Keskin ile Adıyaman Dernekler Federasyonu Başkanı Sayın Hüseyin Sevinçtekin katılım sağladı. Protokol üyelerinin ve davetlilerin katılımıyla gerçekleşen törende, gençlerin gösterdiği ilgi ve başarı memnuniyetle karşılandı.',
+      'Programın sunuculuğunu Mehmet Gazi Kurtuluş üstlendi. Kurtuluş, tören boyunca program akışını yönlendirerek protokol konuşmalarına ve ödül takdimlerine eşlik etti.',
+      'Yarışmada başarı göstererek ödül almaya hak kazanan kıymetli kardeşlerimizi gönülden tebrik ediyor; programa katılım sağlayarak bizleri onurlandıran Sayın Cemil Keskin\'e ve Sayın Hüseyin Sevinçtekin\'e teşekkür ediyoruz.',
+      'Bu anlamlı organizasyonun gerçekleştirilmesinde emeği bulunan Sincik Gönüllüleri Derneği yönetimine, Gençlik Kollarına, gönüllülerimize ve katkı sunan herkese şükranlarımızı sunuyoruz.',
+      'Peygamber Efendimizin (s.a.v.) hayatını ve güzel ahlakını genç nesillere aktarmayı amaçlayan çalışmalarımızın artarak devam etmesini temenni ediyoruz.'
+    ],
     photos: [
       {image: 'images/22.webp', alt: 'Siyer-i Nebi Bilgi Yarışması 2026 Ödül Töreni’nde kürsüden sunum'},
       {image: 'images/23.webp', alt: 'Siyer-i Nebi Bilgi Yarışması 2026 Ödül Töreni salon görünümü'},
